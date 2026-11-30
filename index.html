@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>RefriSmart CRM · Maqueta con Frida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:#e9ebef;color:#18181b;-webkit-font-smoothing:antialiased}
+a{color:#2563eb;text-decoration:none}a:hover{color:#1e40af}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.ti{font-size:17px;line-height:1}
+.demo{--bg:#f4f5f7;--sf:#fff;--sf2:#f6f8fb;--ln:#e4e4e7;--ln2:#f1f1f3;--tx:#18181b;--mu:#71717a;--mu2:#a1a1aa;--hero:#E3EEFC;--cel:#E3EEFC;--celtx:#1866DB;--wa:#efeae2;--wab:#fff;--wav:#d9fdd3;min-height:100vh;display:flex;flex-direction:column}
+.demo.dark{--bg:#0c0c0f;--sf:#16161b;--sf2:#1d1d23;--ln:#2a2a31;--ln2:#222228;--tx:#f4f4f5;--mu:#a1a1aa;--mu2:#71717a;--hero:rgba(30,64,175,.4);--cel:rgba(59,130,246,.16);--celtx:#93c5fd;--wa:#0b141a;--wab:#202c33;--wav:#005c4b}
+.dbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e4e4e7;color:#18181b}
+.dmarca{font-size:12.5px;font-weight:500;color:#71717a;display:flex;gap:8px;align-items:center}
+.dmarca b{color:#18181b;font-weight:800;font-size:15px}.dmarca b span{color:#2563eb}
+.dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}
+.pills{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none}
+.pill{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:500;color:#52525b;background:#f4f4f5}
+.pill.on{background:#18181b;color:#fff}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:#f4f4f5;border:1px solid #e4e4e7}
+.seg button{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:#71717a;display:flex;align-items:center;gap:5px}
+.seg button.on{background:#2563eb;color:#fff}
+.marco{padding:20px;flex:1}
+.shell{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;box-shadow:0 24px 60px -28px rgba(0,0,0,.35);background:var(--bg);min-height:820px;color:var(--tx)}
+.side{background:#0f0f11;color:#94a3b8;display:flex;flex-direction:column}
+.slogo{height:72px;display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.wm{font-weight:800;line-height:.92;font-size:19px;letter-spacing:-.3px;text-align:center}
+.wm span{display:block;color:#fff}.wm em{display:block;font-style:normal;color:#3b82f6;border-bottom:3px solid #3b82f6;padding-bottom:2px}
+.crmtag{font-size:10px;font-weight:700;letter-spacing:.12em;color:#0f0f11;background:#60a5fa;padding:3px 7px;border-radius:6px}
+.suser{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.av{width:38px;height:38px;border-radius:11px;background:#2563eb;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.suser p{color:#fff;font-size:13px;font-weight:600}.suser small{font-size:11.5px}
+.snav{padding:8px 12px 20px;display:flex;flex-direction:column;flex:1}
+.snav h6{font-size:10px;font-weight:600;letter-spacing:.12em;color:#64748b;padding:0 12px;margin:14px 0 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:500;color:#94a3b8;cursor:pointer}
+.nav:hover{color:#fff}
+.nav.on{background:rgba(59,130,246,.15);box-shadow:inset 0 0 0 1px rgba(96,165,250,.3);color:#fff}
+.nav.on .ti{color:#60a5fa}
+.nbadge{margin-left:auto;font-size:10px;font-weight:700;color:#fff;background:#ef4444;min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.sfrida{margin:0 12px 16px;padding:12px;border-radius:14px;background:rgba(59,130,246,.12);border:1px solid rgba(96,165,250,.25);display:flex;gap:10px;align-items:center}
+.sfrida img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#E3EEFC;flex-shrink:0}
+.sfrida p{color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}.sfrida small{font-size:11px}
+.vivo{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.cuerpo{min-width:0;display:flex;flex-direction:column}
+.dtop{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.dtop h2{font-size:15px;font-weight:700}.dtop small{font-size:11px;color:var(--mu2)}
+.tder{display:flex;align-items:center;gap:8px}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);display:flex;align-items:center;justify-content:center;color:var(--mu);position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:9px;font-weight:700;border-radius:99px;padding:1px 5px}
+.fpill{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--celtx);background:var(--cel);padding:7px 12px;border-radius:99px}
+.yo{display:flex;align-items:center;gap:8px}.yo .av{width:32px;height:32px;border-radius:9px;font-size:12px}
+.yo p{font-size:12.5px;font-weight:600;line-height:1.15}.yo small{font-size:10.5px;color:var(--mu2)}
+.mtop{display:none;height:60px;align-items:center;justify-content:space-between;padding:0 14px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.mtop h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:12px}
+.cont{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+h1{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--mu);margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:12px;background:#2563eb;color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.sec{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+.bmini{height:30px;padding:0 10px;border-radius:9px;font-size:11.5px;font-weight:600;border:1px solid var(--ln);background:var(--sf);color:var(--tx);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(100deg,var(--sf) 58%,var(--hero));padding:14px 184px 14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.htxt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hero .btns{position:relative;z-index:2}
+.hcirc{position:absolute;right:40px;top:12px;width:104px;height:104px;border-radius:50%;background:#A9C8F5;opacity:.55}
+.dark .hcirc{background:#3b82f6;opacity:.3}
+.hfig{position:absolute;right:30px;top:6px;height:190px;width:auto;z-index:1}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;min-width:0;display:flex;flex-direction:column}
+.ccab{display:flex;align-items:center;gap:10px;padding:16px 18px 10px}
+.ccab h3{font-size:14px;font-weight:600}.ccab p{font-size:11.5px;color:var(--mu)}
+.ccab .bmini,.ccab .prop{margin-left:auto}
+.pad{padding:0 18px 16px}
+.ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ktop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kl{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.kico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kv{font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.az{background:#2563eb1a;color:#2563eb}.ve{background:#10b9811a;color:#059669}.am{background:#f59e0b1f;color:#d97706}.ro{background:#ef44441a;color:#dc2626}.vi{background:#8b5cf61a;color:#7c3aed}.gr{background:#71717a14;color:var(--mu)}
+.dark .az{color:#60a5fa}.dark .ve{color:#34d399}.dark .am{color:#fbbf24}.dark .ro{color:#f87171}.dark .vi{color:#a78bfa}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:600;white-space:nowrap}
+.mini{font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.mini .ti{font-size:11px}
+.fr{background:var(--cel);color:var(--celtx)}
+.nw{white-space:nowrap}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln2);font-size:12.5px;min-width:0}
+.lrow:first-child{border-top:0}
+.lrow b.der{margin-left:auto;font-size:15px}
+.lt{flex:1;min-width:0}.lt p{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt small{font-size:11.5px;color:var(--mu);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav{width:46px;height:46px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#2563eb,#60a5fa);flex-shrink:0}
+.fav img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#E3EEFC;display:block}
+.cav{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:#fff}
+.a1{background:#2563eb}.a2{background:#0E3E8C}.a3{background:#383434}.a4{background:#1866DB}.a5{background:#059669}.a6{background:#7c3aed}
+.cav.sm{width:26px;height:26px;border-radius:8px;font-size:10px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dve{background:#10b981}.dam{background:#f59e0b}.dgr{background:#a1a1aa}
+.bars{display:flex;flex-direction:column;gap:12px;padding:4px 18px 18px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:12.5px}
+.bar b{text-align:right;font-size:13px}
+.btrack{height:14px;border-radius:99px;background:var(--sf2);overflow:hidden}
+.bfill{height:100%;border-radius:99px}
+.f1{background:#93c5fd}.f2{background:#60a5fa}.f3{background:#3b82f6}.f4{background:#2563eb}.f5{background:#10b981}
+.chats{display:grid;grid-template-columns:290px minmax(0,1fr) 270px;gap:12px;min-height:640px}
+.clist{overflow:hidden}
+.ctabs{display:flex;gap:4px;padding:10px 10px 0;flex-wrap:wrap}
+.ctab{font-size:12px;padding:6px 10px;border-radius:9px;color:var(--mu);font-weight:500;display:flex;gap:6px;align-items:center}
+.ctab.on{background:var(--cel);color:var(--celtx);font-weight:600}
+.cbus{margin:10px;height:38px;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--mu2);font-size:12.5px}
+.citem{display:flex;gap:10px;padding:11px 12px;border-top:1px solid var(--ln2);align-items:flex-start}
+.citem.on{background:var(--cel)}
+.cmid{flex:1;min-width:0}
+.cn{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.cchips{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.cmeta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.ch{font-size:10.5px;color:var(--mu2)}
+.cnum{min-width:18px;height:18px;border-radius:99px;background:#2563eb;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.conv{overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.chead h3{font-size:14px;font-weight:600}.chead small{font-size:11.5px;color:var(--mu)}
+.chead .acc{margin-left:auto;display:flex;gap:8px;align-items:center}
+.atiende{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--celtx);background:var(--cel);padding:5px 6px 5px 10px;border-radius:99px}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--sf2)}
+.msg{max-width:76%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.msg.cli{align-self:flex-start;background:var(--sf);border:1px solid var(--ln);border-top-left-radius:4px}
+.msg.fri{align-self:flex-end;background:#2563eb;color:#fff;border-top-right-radius:4px}
+.mfr{font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:4px;color:#bfdbfe}
+.mfr .ti{font-size:12px}
+.mh{font-size:10px;opacity:.65;align-self:flex-end}
+.sys{align-self:center;font-size:11px;color:var(--mu);background:var(--sf);border:1px solid var(--ln);padding:5px 12px;border-radius:99px;display:flex;align-items:center;gap:6px;text-align:center}
+.sys .ti{color:#10b981;font-size:14px}
+.pcard{display:flex;gap:10px;background:#fff;color:#18181b;border-radius:10px;padding:8px;align-items:center}
+.pcard img{width:54px;height:54px;border-radius:8px;object-fit:contain;background:#fff;flex-shrink:0}
+.pcard b{font-size:11.5px;display:block;line-height:1.3}.pcard small{font-size:11px;color:#71717a;display:block;margin-top:2px}
+.pcard em{font-style:normal;font-weight:700;font-size:13px;color:#2563eb}
+.pdf{display:flex;gap:10px;align-items:center;background:#fff;color:#18181b;border-radius:10px;padding:9px 10px}
+.pdf .ti{font-size:24px;color:#ef4444}
+.pdf b{font-size:12px;display:block}.pdf small{font-size:11px;color:#71717a}
+.sug{display:flex;align-items:center;gap:8px;margin:12px 12px 0;padding:8px 10px;border-radius:10px;background:var(--cel);color:var(--celtx);font-size:12px;flex-wrap:wrap}
+.sug span{flex:1;min-width:160px}
+.comp{display:flex;gap:8px;padding:12px;align-items:center}
+.cin{flex:1;height:42px;border:1px solid var(--ln);border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--mu2);font-size:13px;min-width:0}
+.send{width:42px;height:42px;border-radius:12px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cinfo{padding:16px;gap:12px}
+.ihead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--ln)}
+.ihead .cav{width:56px;height:56px;border-radius:16px;font-size:18px}
+.ihead b{font-size:14px}.ihead small{font-size:11.5px;color:var(--mu)}
+.irow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.irow span{color:var(--mu)}
+.ilab{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-top:4px}
+.icot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;font-size:12px}
+.icot b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.nota{font-size:12px;line-height:1.55;color:var(--mu);background:var(--sf2);border-radius:10px;padding:10px 12px}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
+.kcol{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.khead{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 4px 4px}
+.khead b{font-size:13px;display:flex;align-items:center;gap:7px}
+.khead small{font-size:11px;color:var(--mu)}
+.kcard{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.kcard b{font-size:12.5px;line-height:1.3}
+.kcard p{font-size:11.5px;color:var(--mu);line-height:1.4}
+.kfoot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kmonto{font-size:12.5px;font-weight:700;white-space:nowrap}
+.kmonto.sin{font-size:11px;font-weight:500;color:var(--mu2)}
+.gcot{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:10px 14px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--ln2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.fuerte{font-weight:600}.der{text-align:right}.tbl th.der{text-align:right}
+.seg2{font-size:11.5px;color:var(--mu);display:flex;align-items:center;gap:5px}
+.mlist{display:none}
+.mrow{padding:13px 16px;border-top:1px solid var(--ln2);display:flex;flex-direction:column;gap:4px}
+.mrow:first-child{border-top:0}
+.mr1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wahead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.wahead b{font-size:13px}.wahead small{font-size:11px;color:var(--mu)}
+.wa{background:var(--wa);padding:14px 12px;display:flex;flex-direction:column;gap:8px;border-radius:0 0 16px 16px}
+.wab{background:var(--wab);color:var(--tx);padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.45;max-width:90%;align-self:flex-start;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.wab.yo{align-self:flex-end;background:var(--wav)}
+.wab small{font-size:10px;color:var(--mu);align-self:flex-end}
+.wpdf{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:600}
+.wpdf .ti{color:#ef4444;font-size:20px}
+.fhero{display:flex;gap:20px;align-items:center;padding:22px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(100deg,var(--sf) 50%,var(--hero));flex-wrap:wrap}
+.favat{position:relative;width:112px;height:112px;flex-shrink:0}
+.fring{width:112px;height:112px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.fring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#E3EEFC;display:block}
+.fspark{position:absolute;right:0;bottom:4px;width:34px;height:34px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid var(--sf)}
+.ftxt{flex:1;min-width:220px}
+.ftxt p{font-size:13.5px;color:var(--mu);line-height:1.55;margin-top:4px;max-width:560px}
+.fstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fstat{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-size:11.5px;color:var(--mu)}
+.fstat b{display:block;font-size:17px;color:var(--tx)}
+.master{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.master b{font-size:13px;display:block}.master small{font-size:11.5px;color:var(--mu)}
+.sw{width:42px;height:24px;border-radius:99px;background:#d4d4d8;display:flex;align-items:center;padding:3px;flex-shrink:0}
+.sw.on{background:#2563eb;justify-content:flex-end}
+.knob{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fcard{padding:16px;flex-direction:row;gap:12px;align-items:flex-start}
+.fico{width:40px;height:40px;border-radius:11px;background:var(--cel);color:var(--celtx);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fico .ti{font-size:20px}
+.fb{flex:1;min-width:0}
+.fcard h4{font-size:14px;font-weight:600}.fcard p{font-size:12px;color:var(--mu);line-height:1.5;margin-top:2px}
+.regla{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;padding:9px 0;border-top:1px solid var(--ln2)}
+.regla .ti{color:#2563eb;margin-top:2px}
+.prop{font-size:10px;font-weight:600;color:#a16207;border:1px dashed #eab308;background:#fefce8;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.dark .prop{background:rgba(250,204,21,.1);color:#fde68a}
+.prueba{display:flex;flex-direction:column;gap:8px;background:var(--sf2);border-radius:12px;padding:12px;margin:0 18px 12px}
+.sync{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scard{padding:14px 16px;flex-direction:row;align-items:center;gap:12px}
+.scard b{font-size:20px;display:block;line-height:1.1}.scard small{font-size:11.5px;color:var(--mu)}
+.filtros{display:flex;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:10px;flex-wrap:wrap}
+.buscar{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;color:var(--mu2);font-size:13px}
+.fsel{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.prod{overflow:hidden}
+.pimg{height:132px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--ln)}
+.pimg img{max-width:84%;max-height:112px;object-fit:contain}
+.pbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.pname{font-size:11.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.psku{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--mu)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:4px 6px;flex-wrap:wrap}
+.pfoot b{font-size:13.5px;white-space:nowrap}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{padding:16px;gap:12px}
+.tt{display:flex;gap:12px;align-items:center}
+.tt b{font-size:14px;display:block}
+.estado{font-size:11.5px;display:flex;align-items:center;gap:6px;color:var(--mu)}
+.tst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tst div{background:var(--sf2);border-radius:10px;padding:8px 6px;text-align:center}
+.tst b{display:block;font-size:16px}.tst small{font-size:10.5px;color:var(--mu)}
+.rep{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--ln2);font-size:12.5px;flex-wrap:wrap}
+.rcond{display:flex;align-items:center;gap:8px;flex:1;min-width:170px}
+.rcond .ti{color:#2563eb}
+.flecha{color:var(--mu2)}
+.rquien{display:flex;align-items:center;gap:8px;font-weight:600;min-width:150px}
+.nrow{display:flex;align-items:center;gap:14px;padding:16px 18px;flex-wrap:wrap;border-top:1px solid var(--ln)}
+.nrow:first-child{border-top:0}
+.wico{width:46px;height:46px;border-radius:13px;background:rgba(16,185,129,.12);color:#059669;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wico .ti{font-size:24px}
+.nmid{flex:1;min-width:180px}
+.nmid b{font-size:14px;display:block}.nmid small{font-size:12px;color:var(--mu)}
+.nact{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu)}
+.qrbox{display:flex;gap:22px;padding:4px 18px 18px;flex-wrap:wrap;align-items:center}
+.qr{width:170px;height:170px;border-radius:14px;border:1px dashed var(--mu2);background:repeating-linear-gradient(45deg,var(--sf2) 0 8px,var(--sf) 8px 16px);display:flex;align-items:center;justify-content:center;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--mu);flex-shrink:0}
+.pasos{display:flex;flex-direction:column;gap:12px;flex:1;min-width:220px}
+.paso{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5}
+.pnum{width:24px;height:24px;border-radius:50%;background:var(--cel);color:var(--celtx);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.velo{display:none}
+.nota-demo{max-width:1440px;margin:12px auto 0;font-size:11.5px;color:#71717a;text-align:center;padding:0 16px}
+@media (max-width:1280px){
+.chats{grid-template-columns:280px minmax(0,1fr)}
+.cinfo{display:none}
+.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gcot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1023px){
+.marco{padding:0}
+.shell{grid-template-columns:minmax(0,1fr);border-radius:0;border:0;min-height:0;box-shadow:none}
+.side,.dtop{display:none}.mtop{display:flex}
+.menu .side{display:flex;position:fixed;top:0;bottom:0;left:0;width:264px;z-index:60;overflow-y:auto}
+.menu .velo{display:block;position:fixed;inset:0;background:rgba(15,15,17,.5);z-index:55}
+.cont{padding:16px;gap:14px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,1fr)}
+.kan{grid-template-columns:repeat(2,minmax(0,1fr))}
+.team{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nota-demo{margin:12px 0 16px}
+}
+@media (max-width:760px){
+h1{font-size:19px}.sub{font-size:12.5px}
+.btn .lbl{display:none}.btn{padding:0 12px;height:38px}
+.hero{padding:12px 80px 12px 16px;gap:10px 12px}.htxt{flex:1 1 150px}
+.hcirc{width:58px;height:58px;right:12px;top:14px}.hfig{right:8px;height:104px;top:6px}
+.kv{font-size:18px}.kpi{padding:12px}.kl{font-size:9.5px}
+.tbl{display:none}.mlist{display:block}
+.chats{grid-template-columns:minmax(0,1fr)}
+.clist{display:none}
+.msg{max-width:88%}
+.chead .acc .bmini{display:none}
+.kan,.team,.fgrid,.sync{grid-template-columns:minmax(0,1fr)}
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bar{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:11.5px}
+.fhero{padding:18px}
+.dbar{padding:8px 10px}.dmarca small{display:none}
+.fpill .lbl{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Maqueta del CRM de RefriSmart con Frida (IA en WhatsApp). Datos de MUESTRA:
+// clientes y conversaciones son ficticios; productos y precios son los de la tienda.
+const S = { tab: 'inicio', rol: 'admin', tema: 'claro', menu: false };
+const IMG = 'img/';
+const IL = {
+  tec: IMG + 'tecnico.webp', ven: IMG + 'vendedora.webp', alm: IMG + 'almacenero.webp', com: IMG + 'compras.webp',
+  rep: IMG + 'repartidor.webp', ins: IMG + 'tecnico-instalando.webp', frida: IMG + 'frida.webp'
+};
+const P = IMG + 'productos/';
+const each = (a, f) => a.map(f).join('');
+
+function datos() {
+  const admin = S.rol === 'admin';
+  const tag = (t, c) => `<span class="tag ${c}">${t}</span>`;
+  const kpi = (l, v, ico, col, tags) => ({ l, v, ico, col, tags: tags || '' });
+  const btn = (t, ico, prim) => ({ t, ico, cls: prim ? 'btn' : 'btn sec' });
+  const TIPO = { Empresa: 'mini az', 'Técnico': 'mini vi', 'Cliente final': 'mini gr' };
+  const AV = { JA: 'cav sm a2', KE: 'cav sm a3', CL: 'cav sm a6', FR: 'cav sm a1' };
+
+  const tabs = [['inicio', 'Inicio', 'home'], ['chats', 'Chats', 'messages'], ['embudo', 'Embudo', 'layout-kanban'], ['cot', 'Cotizaciones', 'file-invoice'], ['frida', 'Frida', 'sparkles'], ['cat', 'Catálogo', 'package'], ['equipo', 'Equipo', 'users-group'], ['num', 'Números', 'brand-whatsapp']];
+  const it = (id, t, ico, badge) => ({ id, t, ico, badge: badge || '' });
+  const nav = admin ? [
+    { t: 'PRINCIPAL', items: [it('inicio', 'Inicio', 'home'), it('chats', 'Chats', 'messages', '5'), it('embudo', 'Embudo', 'layout-kanban'), it('cot', 'Cotizaciones', 'file-invoice', '2')] },
+    { t: 'FRIDA', items: [it('frida', 'Entrenamiento', 'sparkles'), it('cat', 'Catálogo', 'package')] },
+    { t: 'AJUSTES', items: [it('equipo', 'Equipo y reparto', 'users-group'), it('num', 'Números de WhatsApp', 'brand-whatsapp')] }
+  ] : [
+    { t: 'PRINCIPAL', items: [it('inicio', 'Mi día', 'home'), it('chats', 'Mis chats', 'messages', '2'), it('embudo', 'Embudo', 'layout-kanban'), it('cot', 'Cotizaciones', 'file-invoice', '1')] },
+    { t: 'CONSULTA', items: [it('cat', 'Catálogo', 'package')] }
+  ];
+  const yo = admin ? { ini: 'G', nombre: 'Gerencia', rol: 'Administrador' } : { ini: 'J', nombre: 'Jairo', rol: 'Ventas' };
+  const TOP = { inicio: admin ? 'Inicio' : 'Mi día', chats: 'Chats', embudo: 'Embudo', cot: 'Cotizaciones', frida: 'Frida', cat: 'Catálogo', equipo: 'Equipo y reparto', num: 'Números de WhatsApp' };
+
+  const HERO = {
+    inicio: admin ? { titulo: 'Buenas tardes', sub: 'Así va el WhatsApp de RefriSmart hoy', fig: IL.tec, botones: [] } : { titulo: 'Hola, Jairo', sub: 'Tu día en el WhatsApp', fig: IL.ven, botones: [] },
+    embudo: { titulo: 'Embudo', sub: 'Cada chat avanza cuando Frida o el equipo lo mueven', fig: IL.com, botones: [btn('Filtrar', 'adjustments-horizontal')] },
+    cot: { titulo: 'Cotizaciones', sub: 'Las que arma Frida y las del equipo, con su seguimiento', fig: IL.ins, botones: [btn('Ver en el ERP', 'external-link'), btn('Nueva cotización', 'plus', true)] },
+    cat: { titulo: 'Catálogo de Frida', sub: 'Lo que Frida ve del ERP: precios y stock en vivo', fig: IL.alm, botones: [btn('Leer ahora', 'refresh')] },
+    equipo: { titulo: 'Equipo y reparto', sub: 'Quién atiende cada chat cuando Frida lo pasa', fig: IL.rep, botones: [btn('Invitar', 'user-plus', true)] },
+    num: { titulo: 'Números de WhatsApp', sub: 'Los números conectados y dónde responde Frida', fig: IL.ven, botones: [btn('Conectar número', 'qrcode', true)] }
+  };
+
+  const KPIS = {
+    inicio: admin
+      ? [kpi('Chats hoy', '38', 'messages', 'az', tag('+12 %', 've') + tag('vs ayer', 'gr')), kpi('Por responder', '5', 'clock', 'am', tag('2 hace +15 min', 'ro')), kpi('Resueltos por Frida', '71 %', 'sparkles', 'az', tag('27 de 38', 'gr')), kpi('Cotizaciones hoy', 'S/ 18,420', 'file-invoice', 've', tag('9 enviadas', 'gr'))]
+      : [kpi('Mis chats', '12', 'messages', 'az', tag('3 nuevos', 'gr')), kpi('Por responder', '2', 'clock', 'am', tag('1 hace +15 min', 'ro')), kpi('Por aprobar', '1', 'circle-check', 'vi', tag('por WhatsApp', 'gr')), kpi('Ganado en noviembre', 'S/ 9,870', 'trophy', 've', tag('6 ventas', 'gr'))],
+    cot: [kpi('Por aprobar', '2', 'circle-check', 'am', tag('por WhatsApp', 'gr')), kpi('Enviadas hoy', '9', 'send', 'az', tag('7 de Frida', 'gr')), kpi('En seguimiento', '12', 'bell-ringing', 'vi', tag('Frida recuerda', 'gr')), kpi('Convertidas', '31 %', 'trophy', 've', tag('noviembre', 'gr'))]
+  };
+
+  const chat = (ini, avc, n, m, h, tipo, quien, num, on) => ({ ini, avc, n, m, h, tipo, quien, num, on });
+  const msg = (cls, t, h, extra) => Object.assign({ cls, t, h }, extra || {});
+  const kc = (n, d, tipo, v, ini, fr) => ({ n, d, tipo, v, ini, fr });
+  const q = (num, cli, armo, tot, est, ecls, seg, sico) => ({ num, cli, armo, tot, est, ecls, seg, sico });
+  const pr = (img, n, sku, pre, st, scls) => ({ img: P + img, n, sku, pre, st, scls });
+
+  return {
+    admin, tabs, nav, yo, TIPO, AV, titulo: TOP[S.tab], h: HERO[S.tab] || null, kpis: KPIS[S.tab] || [],
+    fridaHoy: [
+      { ico: 'message-check', icls: 'az', t: 'Chats respondidos', d: 'Con stock y precio del ERP', v: '27' },
+      { ico: 'file-invoice', icls: 've', t: 'Cotizaciones armadas', d: 'Todas con el OK del vendedor', v: '9' },
+      { ico: 'arrows-split', icls: 'vi', t: 'Chats pasados al equipo', d: 'Crédito, descuentos y reclamos', v: '6' },
+      { ico: 'bell-ringing', icls: 'am', t: 'Seguimientos enviados', d: 'Cotizaciones sin respuesta', v: '4' }
+    ],
+    equipoAhora: [
+      { ini: 'JA', avc: 'a2', n: 'Jairo', est: 'En línea', dot: 'dve', chats: '12 chats', pend: '2 pend.', pcls: 'am' },
+      { ini: 'KE', avc: 'a3', n: 'Kevin', est: 'En línea', dot: 'dve', chats: '9 chats', pend: 'al día', pcls: 've' },
+      { ini: 'CL', avc: 'a6', n: 'Claudia', est: 'Ausente', dot: 'dgr', chats: '4 chats', pend: '3 pend.', pcls: 'ro' }
+    ],
+    barras: [
+      { t: 'Nuevos', v: '64', f: 'f1', w: 100 }, { t: 'Calificados', v: '41', f: 'f2', w: 64 }, { t: 'Cotizados', v: '23', f: 'f3', w: 36 },
+      { t: 'Seguimiento', v: '12', f: 'f4', w: 19 }, { t: 'Ganados', v: '8 · S/ 14,350', f: 'f5', w: 13 }
+    ],
+    pasados: [
+      { ini: 'CP', avc: 'a4', n: 'Climatiza Perú S.A.C.', m: '«Necesito precio por 10 cortinas»', motivo: 'Precio por volumen', ccls: 'am' },
+      { ini: 'LN', avc: 'a3', n: 'Constructora Lima Norte', m: '«¿Me dan crédito a 30 días?»', motivo: 'Crédito', ccls: 'vi' },
+      { ini: 'RM', avc: 'a5', n: 'Rosa M.', m: '«El compresor llegó con un golpe»', motivo: 'Reclamo', ccls: 'ro' }
+    ],
+    seguimientos: [
+      { n: 'CCC1-0000237 · Agroexport del Sur', d: 'Frida le escribió a las 10:20', v: 'S/ 1,076' },
+      { n: 'CCC1-0000238 · Constructora Lima Norte', d: '2.º recordatorio a las 16:00', v: 'S/ 2,463' },
+      { n: 'CCC1-0000240 · Refrigeración Andina', d: 'Frida le escribe el lunes', v: 'S/ 600' }
+    ],
+    ctabs: admin ? [['Todos', '38', 1], ['Por responder', '5'], ['Frida', '21'], ['Míos', '0']] : [['Todos', '38'], ['Por responder', '2'], ['Frida', '21'], ['Míos', '12', 1]],
+    chats: [
+      chat('RA', 'a1', 'Refrigeración Andina S.A.C.', 'Gracias, quedo atento a la factura.', '10:48', 'Empresa', 'Jairo', '', 1),
+      chat('CQ', 'a2', 'Carlos Q.', '¿Tienen R410A de 11.3 kg?', '10:41', 'Técnico', 'Frida', '2'),
+      chat('CP', 'a4', 'Climatiza Perú S.A.C.', 'Necesito precio por 10 cortinas', '10:33', 'Empresa', 'Jairo', '1'),
+      chat('AS', 'a5', 'Agroexport del Sur S.A.C.', 'Frida: te recuerdo la cotización CCC1-0000237', '10:20', 'Empresa', 'Frida'),
+      chat('RM', 'a6', 'Rosa M.', '¿Hacen instalación de aire?', '10:05', 'Cliente final', 'Claudia', '1'),
+      chat('LN', 'a3', 'Constructora Lima Norte', 'Ok, la reviso con el ingeniero', '09:52', 'Empresa', 'Kevin')
+    ],
+    msgs: [
+      msg('cli', 'Buenas, ¿tienen bobina solenoide Danfoss de 220 V? Necesito 4.', '10:42'),
+      msg('fri', '¡Hola! Sí, tenemos la bobina solenoide Danfoss de 13 W y 220 VAC. Hay 23 en stock.', '10:42', { prod: { img: P + 'bobina.webp', n: 'BOBINA SOLENOIDE 13W 220VAC 60HZ – DANFOSS', s: '018F6714 · 23 en stock', p: 'S/ 150.00 c/u' } }),
+      msg('fri', '¿Te armo la cotización por 4 unidades a nombre de Refrigeración Andina S.A.C.?', '10:43'),
+      msg('cli', 'Sí, con factura por favor.', '10:44'),
+      msg('sys', 'Frida pidió el OK a Jairo por WhatsApp · Jairo respondió SI'),
+      msg('fri', 'Aquí tienes tu cotización. Tiene validez de 7 días.', '10:46', { pdf: { n: 'CCC1-0000240.pdf', d: '4 × bobina solenoide · S/ 600.00' } }),
+      msg('cli', 'Gracias, quedo atento a la factura.', '10:48')
+    ],
+    kan: [
+      { t: 'Nuevo', n: '9', dot: 'dgr', cards: [kc('Carlos Q.', 'Pregunta por R410A de 11.3 kg', 'Técnico', '', 'FR', 1), kc('Rosa M.', 'Instalación de aire acondicionado', 'Cliente final', '', 'CL')] },
+      { t: 'Calificado', n: '6', dot: 'dam', cards: [kc('Climatiza Perú S.A.C.', '10 cortinas de lama PVC reforzada', 'Empresa', '', 'JA'), kc('Taller Frío Sur', 'Kit de soldadura de plata', 'Técnico', '', 'KE', 1)] },
+      { t: 'Cotizado', n: '7 · S/ 12,480', dot: 'dve', cards: [kc('Refrigeración Andina S.A.C.', '4 bobinas solenoide Danfoss', 'Empresa', 'S/ 600', 'JA', 1), kc('Constructora Lima Norte', 'Repuestos para cámara de frío', 'Empresa', 'S/ 2,463', 'KE')] },
+      { t: 'Seguimiento', n: '5 · S/ 6,230', dot: 'dam', cards: [kc('Agroexport del Sur S.A.C.', 'Frida recordó hoy a las 10:20', 'Empresa', 'S/ 1,076', 'JA', 1)] },
+      { t: 'Ganado', n: '8 · S/ 14,350', dot: 'dve', cards: [kc('Carlos Q.', 'Pasó a venta · CCC1-0000221', 'Técnico', 'S/ 1,885', 'KE'), kc('Climatiza Perú S.A.C.', 'Pasó a venta · CCC1-0000235', 'Empresa', 'S/ 1,300', 'JA')] }
+    ],
+    cots: [
+      q('CCC1-0000241', 'Climatiza Perú S.A.C.', 'Frida', 'S/ 7,400.00', 'Por aprobar', 'am', 'Esperando el SI de Jairo', 'brand-whatsapp'),
+      q('CCC1-0000240', 'Refrigeración Andina S.A.C.', 'Frida', 'S/ 600.00', 'Enviada', 'az', 'Frida recuerda el lunes', 'bell'),
+      q('CCC1-0000238', 'Constructora Lima Norte', 'Kevin', 'S/ 2,463.00', 'Seguimiento', 'vi', '2.º recordatorio hoy 16:00', 'bell-ringing'),
+      q('CCC1-0000237', 'Agroexport del Sur S.A.C.', 'Frida', 'S/ 1,076.00', 'Seguimiento', 'vi', 'Frida escribió hoy 10:20', 'bell-ringing'),
+      q('CCC1-0000235', 'Climatiza Perú S.A.C.', 'Jairo', 'S/ 1,300.00', 'Aceptada', 've', 'Pasó a venta en el ERP', 'circle-check')
+    ],
+    funciones: [
+      { ico: 'packages', t: 'Responder con stock y precios', d: 'Consulta el ERP en vivo y manda foto, precio y stock. Nunca ofrece lo que no hay.' },
+      { ico: 'file-invoice', t: 'Armar cotizaciones', d: 'Crea la cotización en el ERP y pide el OK del vendedor por WhatsApp antes de enviarla.' },
+      { ico: 'arrows-split', t: 'Calificar y repartir', d: 'Detecta si es técnico, empresa o cliente final y pasa el chat a quien toca.' },
+      { ico: 'bell-ringing', t: 'Seguimiento', d: 'Recuerda las cotizaciones sin respuesta y avisa al vendedor si el cliente contesta.' }
+    ],
+    reglas: [
+      'Solo ofrece productos con stock en el ERP.',
+      'Precios en soles, con IGV incluido.',
+      'Crédito, descuentos especiales y reclamos: pasa el chat al equipo.',
+      'Fuera de horario atiende sola y avisa al equipo a las 9:00.'
+    ],
+    productos: [
+      pr('bobina.webp', 'BOBINA SOLENOIDE 13W 220VAC 60HZ – DANFOSS', '018F6714', 'S/ 150.00', '23 en stock', 've'),
+      pr('gas-r134a.webp', 'LATA DE GAS REFRIGERANTE R134A X 340GR – DHEK', 'R134A-340KG-DHEK', 'S/ 28.00', '18 en stock', 've'),
+      pr('soldadura.webp', 'SOLDADURA DE PLATA H 0.05" X 1/8" AL 15% – HARRIS', 'HARRIS - 15%', 'S/ 49.00', '68 en stock', 've'),
+      pr('cortina.webp', 'CORTINA DE LAMA DE PVC REFORZADA 2MM X 20CM X 91.44M – CONET', 'LAM20-PVC-RFZ', 'S/ 740.00', '37 en stock', 've'),
+      pr('limpiador.webp', 'LIMPIADOR DE AIRE ACONDICIONADO 160 ML – UNIPEGA', '05340044', 'S/ 24.00', '12 en stock', 'am'),
+      pr('soporte.webp', 'SOPORTE DE PVC MAX BULLET HTP SILVER (60CM)', '477600', 'S/ 30.00', '1,112 en stock', 've')
+    ],
+    equipo: [
+      { ini: 'JA', avc: 'a2', n: 'Jairo', est: 'En línea', dot: 'dve', chats: '12', pend: '2', cots: '5' },
+      { ini: 'KE', avc: 'a3', n: 'Kevin', est: 'En línea', dot: 'dve', chats: '9', pend: '0', cots: '3' },
+      { ini: 'CL', avc: 'a6', n: 'Claudia', est: 'Ausente', dot: 'dgr', chats: '4', pend: '3', cots: '1' }
+    ],
+    reparto: [
+      { ico: 'building', cond: 'Empresa con RUC', ini: 'JA', avc: 'a2', quien: 'Jairo' },
+      { ico: 'tool', cond: 'Técnico', ini: 'KE', avc: 'a3', quien: 'Kevin' },
+      { ico: 'home', cond: 'Cliente final', ini: 'CL', avc: 'a6', quien: 'Claudia' },
+      { ico: 'moon', cond: 'Fuera de horario', ini: 'F', avc: 'a1', quien: 'Frida atiende y avisa a las 9:00' }
+    ],
+    numeros: [
+      { t: 'RefriSmart Ventas', d: '+51 9•• ••• ••• · el número que ven los clientes', fr: 'Frida responde', on: 1 },
+      { t: 'Avisos al equipo', d: '+51 9•• ••• ••• · por aquí Frida pide los SI o NO', fr: 'Frida no responde', on: 0 }
+    ]
+  };
+}
+
+const sw = (on) => `<span class="sw${on ? ' on' : ''}"><span class="knob"></span></span>`;
+const prop = (t) => `<span class="prop">${t}</span>`;
+
+function hero(h) {
+  return `<div class="hero"><div class="htxt"><h1>${h.titulo}</h1><p class="sub">${h.sub}</p></div>
+    ${h.botones.length ? `<div class="btns">${each(h.botones, b => `<button class="${b.cls}"><i class="ti ti-${b.ico}"></i><span class="lbl">${b.t}</span></button>`)}</div>` : ''}
+    <span class="hcirc"></span><img class="hfig" src="${h.fig}" alt="" /></div>`;
+}
+function kpis(k) {
+  return `<div class="kpis">${each(k, x => `<div class="kpi"><div class="ktop"><span class="kl">${x.l}</span><span class="kico ${x.col}"><i class="ti ti-${x.ico}"></i></span></div><b class="kv">${x.v}</b><div class="ktags">${x.tags}</div></div>`)}</div>`;
+}
+function ccab(icoHtml, t, p, extra) {
+  return `<div class="ccab">${icoHtml}<div><h3>${t}</h3><p>${p}</p></div>${extra || ''}</div>`;
+}
+const favFrida = (sz) => `<span class="fav"${sz ? ` style="width:${sz}px;height:${sz}px"` : ''}><img src="${IL.frida}" alt="Frida" /></span>`;
+
+const V = {
+  inicio(d) {
+    if (!d.admin) return `<div class="g2">
+      <div class="card">${ccab(favFrida(), 'Frida te pasó estos chats', 'Necesitan una persona; te avisó por WhatsApp')}<div class="pad">
+        ${each(d.pasados, p => `<div class="lrow"><span class="cav ${p.avc}">${p.ini}</span><span class="lt"><p>${p.n}</p><small>${p.m}</small></span><span class="tag ${p.ccls}">${p.motivo}</span><button class="bmini">Abrir</button></div>`)}
+      </div></div>
+      <div class="card">${ccab('<span class="ico vi"><i class="ti ti-bell-ringing"></i></span>', 'Seguimientos de hoy', 'Frida escribe sola; tú solo cierras')}<div class="pad">
+        ${each(d.seguimientos, s => `<div class="lrow"><span class="ico gr"><i class="ti ti-file-invoice"></i></span><span class="lt"><p>${s.n}</p><small>${s.d}</small></span><b class="der">${s.v}</b></div>`)}
+      </div></div></div>`;
+    return `<div class="g2">
+      <div class="card">${ccab(favFrida(), 'Frida hoy', 'Atiende sola y pasa al equipo lo que necesita una persona')}<div class="pad">
+        ${each(d.fridaHoy, f => `<div class="lrow"><span class="ico ${f.icls}"><i class="ti ti-${f.ico}"></i></span><span class="lt"><p>${f.t}</p><small>${f.d}</small></span><b class="der">${f.v}</b></div>`)}
+      </div></div>
+      <div class="card">${ccab('<span class="ico az"><i class="ti ti-users-group"></i></span>', 'Equipo ahora', 'Chats asignados y pendientes por vendedor')}<div class="pad">
+        ${each(d.equipoAhora, e => `<div class="lrow"><span class="cav ${e.avc}">${e.ini}</span><span class="lt"><p>${e.n}</p><small><span class="dot ${e.dot}"></span> ${e.est}</small></span><span class="tag gr">${e.chats}</span><span class="tag ${e.pcls}">${e.pend}</span></div>`)}
+      </div></div></div>
+      <div class="card">${ccab('<span class="ico az"><i class="ti ti-filter"></i></span>', 'Embudo de la semana', 'Del primer mensaje a la venta', '<button class="bmini">Esta semana<i class="ti ti-chevron-down"></i></button>')}
+        <div class="bars">${each(d.barras, b => `<div class="bar"><span>${b.t}</span><div class="btrack"><div class="bfill ${b.f}" style="width:${b.w}%"></div></div><b>${b.v}</b></div>`)}</div></div>`;
+  },
+  chats(d) {
+    return `<div class="chats">
+      <div class="card clist">
+        <div class="ctabs">${each(d.ctabs, ([t, n, on]) => `<span class="ctab${on ? ' on' : ''}">${t}<b>${n}</b></span>`)}</div>
+        <div class="cbus"><i class="ti ti-search"></i>Buscar cliente o número…</div>
+        ${each(d.chats, c => `<div class="citem${c.on ? ' on' : ''}"><span class="cav ${c.avc}">${c.ini}</span>
+          <div class="cmid"><p class="cn">${c.n}</p><p class="cm">${c.m}</p><div class="cchips"><span class="${d.TIPO[c.tipo]}">${c.tipo}</span><span class="mini ${c.quien === 'Frida' ? 'fr' : 'gr'}"><i class="ti ti-${c.quien === 'Frida' ? 'sparkles' : 'user'}"></i>${c.quien}</span></div></div>
+          <div class="cmeta"><span class="ch">${c.h}</span>${c.num ? `<span class="cnum">${c.num}</span>` : ''}</div></div>`)}
+      </div>
+      <div class="card conv">
+        <div class="chead"><span class="cav a1">RA</span><div><h3>Refrigeración Andina S.A.C.</h3><small>+51 9•• ••• ••• · Empresa · Jairo</small></div>
+          <div class="acc"><span class="atiende"><i class="ti ti-sparkles"></i>Frida atiende${sw(1)}</span><button class="bmini"><i class="ti ti-hand-stop"></i>Tomar chat</button></div></div>
+        <div class="msgs">${each(d.msgs, m => m.cls === 'sys'
+          ? `<span class="sys"><i class="ti ti-circle-check"></i>${m.t}</span>`
+          : `<div class="msg ${m.cls}">${m.cls === 'fri' ? '<span class="mfr"><i class="ti ti-sparkles"></i>Frida</span>' : ''}<span>${m.t}</span>
+            ${m.prod ? `<div class="pcard"><img src="${m.prod.img}" alt="" /><div><b>${m.prod.n}</b><small>${m.prod.s}</small><em>${m.prod.p}</em></div></div>` : ''}
+            ${m.pdf ? `<div class="pdf"><i class="ti ti-file-type-pdf"></i><div><b>${m.pdf.n}</b><small>${m.pdf.d}</small></div></div>` : ''}
+            <span class="mh">${m.h}</span></div>`)}</div>
+        <div class="sug"><i class="ti ti-sparkles"></i><span>Frida sugiere: «¿Coordinamos el recojo en tienda o prefieres envío?»</span><button class="bmini">Insertar</button></div>
+        <div class="comp"><div class="cin"><i class="ti ti-paperclip"></i>Escribe un mensaje…</div><span class="send"><i class="ti ti-send"></i></span></div>
+      </div>
+      <div class="card cinfo">
+        <div class="ihead"><span class="cav a1">RA</span><b>Refrigeración Andina S.A.C.</b><small>RUC 20•••••••••</small><span class="mini fr"><i class="ti ti-sparkles"></i>Empresa · calificado por Frida</span></div>
+        <div class="irow"><span>Asignado</span><b>Jairo</b></div>
+        <div class="irow"><span>Etapa</span><span class="chip az">Cotizado</span></div>
+        <div class="irow"><span>Cliente desde</span><b>mayo 2026</b></div>
+        <p class="ilab">Cotizaciones en el ERP</p>
+        <div class="icot"><b>CCC1-0000240</b><span>S/ 600.00</span><span class="chip az">Enviada</span></div>
+        <div class="icot"><b>CCC1-0000232</b><span>S/ 48.00</span><span class="chip ve">Aceptada</span></div>
+        <p class="ilab">Lo que Frida sabe</p>
+        <p class="nota">Compra repuestos Danfoss seguido y siempre pide factura. Recoge en tienda.</p>
+        <button class="btn sec" style="justify-content:center"><i class="ti ti-external-link"></i>Ver en el ERP</button>
+      </div></div>`;
+  },
+  embudo(d) {
+    return `<div class="kan">${each(d.kan, col => `<div class="kcol"><div class="khead"><b><span class="dot ${col.dot}"></span>${col.t}</b><small>${col.n}</small></div>
+      ${each(col.cards, k => `<div class="kcard"><b>${k.n}</b><p>${k.d}</p><div class="cchips"><span class="${d.TIPO[k.tipo]}">${k.tipo}</span>${k.fr ? '<span class="mini fr"><i class="ti ti-sparkles"></i>Frida</span>' : ''}</div>
+        <div class="kfoot"><span class="kmonto${k.v ? '' : ' sin'}">${k.v || 'Sin cotizar'}</span><span class="${d.AV[k.ini]}">${k.ini}</span></div></div>`)}</div>`)}</div>`;
+  },
+  cot(d) {
+    const armo = (a) => `<span class="mini ${a === 'Frida' ? 'fr' : 'gr'}"><i class="ti ti-${a === 'Frida' ? 'sparkles' : 'user'}"></i>${a}</span>`;
+    return `<div class="gcot"><div class="card">
+      <table class="tbl"><thead><tr><th>Número</th><th>Cliente</th><th>Armó</th><th class="der">Total</th><th>Estado</th><th>Seguimiento</th></tr></thead><tbody>
+      ${each(d.cots, x => `<tr><td class="mono nw">${x.num}</td><td class="fuerte">${x.cli}</td><td class="nw">${armo(x.armo)}</td><td class="der fuerte nw">${x.tot}</td><td class="nw"><span class="chip ${x.ecls}">${x.est}</span></td><td><span class="seg2"><i class="ti ti-${x.sico}"></i>${x.seg}</span></td></tr>`)}
+      </tbody></table>
+      <div class="mlist">${each(d.cots, x => `<div class="mrow"><div class="mr1"><span class="mono">${x.num}</span><span class="chip ${x.ecls}">${x.est}</span></div><b class="cn">${x.cli}</b><div class="mr1"><span class="seg2"><i class="ti ti-${x.sico}"></i>${x.seg}</span><b class="nw">${x.tot}</b></div></div>`)}</div>
+      </div>
+      <div class="card"><div class="wahead">${favFrida(38)}<div><b>Así le llega a Jairo</b><small>WhatsApp de avisos · responde SI o NO</small></div></div>
+        <div class="wa">
+          <div class="wab"><span><b>Cotización lista</b> para Climatiza Perú S.A.C.: 10 cortinas de lama PVC reforzada · <b>S/ 7,400.00</b></span><div class="wpdf"><i class="ti ti-file-type-pdf"></i>CCC1-0000241.pdf</div><span>¿La envío al cliente? Responde <b>SI</b> o <b>NO</b>.</span><small>11:02</small></div>
+          <div class="wab yo"><span>SI</span><small>11:03</small></div>
+          <div class="wab"><span>Listo, enviada a Climatiza Perú. Si no responde, le escribo el lunes a las 10:00.</span><small>11:03</small></div>
+        </div></div></div>`;
+  },
+  frida(d) {
+    return `<div class="fhero"><div class="favat"><div class="fring"><img src="${IL.frida}" alt="Frida" /></div><span class="fspark"><i class="ti ti-sparkles"></i></span></div>
+      <div class="ftxt"><h1>Frida</h1><p>La asistente de WhatsApp de RefriSmart. Consulta el ERP en vivo, arma cotizaciones y pasa al equipo lo que necesita una persona.</p>
+        <div class="fstats"><div class="fstat"><b>8 s</b>responde en promedio</div><div class="fstat"><b>71 %</b>chats resueltos sola</div><div class="fstat"><b>9</b>cotizaciones hoy</div></div></div>
+      <div class="master"><div><b>Frida encendida</b><small>Apagarla deja todo al equipo</small></div>${sw(1)}</div></div>
+      <div class="fgrid">${each(d.funciones, f => `<div class="card fcard"><span class="fico"><i class="ti ti-${f.ico}"></i></span><div class="fb"><h4>${f.t}</h4><p>${f.d}</p></div>${sw(1)}</div>`)}</div>
+      <div class="g2">
+        <div class="card">${ccab('<span class="ico az"><i class="ti ti-list-check"></i></span>', 'Reglas de Frida', 'Lo que siempre respeta', prop('Ejemplo · confirmar'))}<div class="pad">${each(d.reglas, r => `<div class="regla"><i class="ti ti-circle-check"></i><span>${r}</span></div>`)}</div></div>
+        <div class="card">${ccab('<span class="ico az"><i class="ti ti-message-chatbot"></i></span>', 'Probar a Frida', 'Escríbele como si fueras un cliente')}
+          <div class="prueba"><div class="msg cli"><span>¿Precio del gas R134a?</span></div><div class="msg fri"><span class="mfr"><i class="ti ti-sparkles"></i>Frida</span><span>La lata de gas R134a DHEK de 340 g está a S/ 28.00 y hay 18 en stock. ¿Cuántas necesitas?</span></div></div>
+          <div class="comp" style="padding-top:0"><div class="cin">Escribe una pregunta…</div><span class="send"><i class="ti ti-send"></i></span></div></div>
+      </div>`;
+  },
+  cat(d) {
+    return `<div class="sync">
+      <div class="card scard"><span class="ico az"><i class="ti ti-packages"></i></span><div><b>769</b><small>productos en el ERP</small></div></div>
+      <div class="card scard"><span class="ico ve"><i class="ti ti-circle-check"></i></span><div><b>161</b><small>con stock: Frida los ofrece</small></div></div>
+      <div class="card scard"><span class="ico gr"><i class="ti ti-refresh"></i></span><div><b>hace 2 min</b><small>última lectura del ERP</small></div></div></div>
+      <div class="filtros"><div class="buscar"><i class="ti ti-search"></i>Buscar producto, SKU o marca…</div><div class="fsel"><i class="ti ti-category"></i>Todas las categorías<i class="ti ti-chevron-down"></i></div><div class="fsel">Solo con stock${sw(1)}</div></div>
+      <div class="pgrid">${each(d.productos, p => `<div class="card prod"><div class="pimg"><img src="${p.img}" alt="" loading="lazy" /></div><div class="pbody"><p class="pname">${p.n}</p><span class="psku">${p.sku}</span><div class="pfoot"><b>${p.pre}</b><span class="chip ${p.scls}">${p.st}</span></div></div></div>`)}</div>`;
+  },
+  equipo(d) {
+    return `<div class="team">${each(d.equipo, e => `<div class="card tcard"><div class="tt"><span class="cav ${e.avc}">${e.ini}</span><div><b>${e.n}</b><span class="estado"><span class="dot ${e.dot}"></span>${e.est}</span></div></div>
+      <div class="tst"><div><b>${e.chats}</b><small>chats</small></div><div><b>${e.pend}</b><small>por responder</small></div><div><b>${e.cots}</b><small>cotizaciones</small></div></div></div>`)}</div>
+      <div class="card">${ccab('<span class="ico az"><i class="ti ti-arrows-split"></i></span>', 'Reparto automático', 'Frida califica el chat y lo pasa a quien toca; le avisa por WhatsApp', prop('Ejemplo · lo define Gerencia'))}
+        <div class="pad">${each(d.reparto, r => `<div class="rep"><span class="rcond"><i class="ti ti-${r.ico}"></i>${r.cond}</span><i class="ti ti-arrow-right flecha"></i><span class="rquien"><span class="cav sm ${r.avc}">${r.ini}</span>${r.quien}</span></div>`)}</div></div>`;
+  },
+  num(d) {
+    return `<div class="card">${each(d.numeros, n => `<div class="nrow"><span class="wico"><i class="ti ti-brand-whatsapp"></i></span><div class="nmid"><b>${n.t}</b><small>${n.d}</small></div><span class="chip ve"><span class="dot dve"></span>Conectado</span><div class="nact">${n.fr}${sw(n.on)}</div></div>`)}</div>
+      <div class="card">${ccab('<span class="ico az"><i class="ti ti-qrcode"></i></span>', 'Conectar otro número', 'Se conecta como WhatsApp Web, con el celular del número')}
+        <div class="qrbox"><div class="qr">Código QR<br />de WhatsApp</div><div class="pasos">
+          <div class="paso"><span class="pnum">1</span><span>Abre WhatsApp en el celular del número de RefriSmart.</span></div>
+          <div class="paso"><span class="pnum">2</span><span>Ve a <b>Dispositivos vinculados</b> y toca <b>Vincular un dispositivo</b>.</span></div>
+          <div class="paso"><span class="pnum">3</span><span>Escanea este código. Frida empieza a responder cuando la enciendas para ese número.</span></div>
+        </div></div></div>`;
+  }
+};
+
+function render() {
+  const d = datos();
+  const cuerpo = (V[S.tab] || V.inicio)(d);
+  document.getElementById('app').innerHTML = `<div class="demo${S.tema === 'oscuro' ? ' dark' : ''}">
+  <header class="dbar">
+    <div class="dmarca"><b>Refri<span>Smart</span> CRM</b><small>Maqueta · Frida + WhatsApp</small></div>
+    <div class="dctl">
+      <div class="pills">${each(d.tabs, ([id, l, ico]) => `<button class="pill${S.tab === id ? ' on' : ''}" data-tab="${id}"><i class="ti ti-${ico}"></i>${l}</button>`)}</div>
+      <div class="seg"><button class="${d.admin ? 'on' : ''}" data-rol="admin">Admin</button><button class="${d.admin ? '' : 'on'}" data-rol="vendedor">Vendedor</button></div>
+      <div class="seg"><button class="${S.tema === 'claro' ? 'on' : ''}" data-tema="claro" aria-label="Modo claro"><i class="ti ti-sun"></i></button><button class="${S.tema === 'oscuro' ? 'on' : ''}" data-tema="oscuro" aria-label="Modo oscuro"><i class="ti ti-moon"></i></button></div>
+    </div>
+  </header>
+  <div class="marco"><div class="shell${S.menu ? ' menu' : ''}">
+    <div class="velo" data-menu="0"></div>
+    <aside class="side">
+      <div class="slogo"><div class="wm"><span>REFRI</span><em>SMART</em></div><span class="crmtag">CRM</span></div>
+      <div class="suser"><span class="av">${d.yo.ini}</span><div><p>${d.yo.nombre}</p><small>${d.yo.rol}</small></div></div>
+      <nav class="snav">${each(d.nav, g => `<h6>${g.t}</h6>` + each(g.items, i => `<a class="nav${S.tab === i.id ? ' on' : ''}" data-tab="${i.id}"><i class="ti ti-${i.ico}"></i>${i.t}${i.badge ? `<span class="nbadge">${i.badge}</span>` : ''}</a>`))}</nav>
+      <div class="sfrida"><img src="${IL.frida}" alt="Frida" /><div><p><span class="vivo"></span>Frida activa</p><small>Atendiendo 21 chats</small></div></div>
+    </aside>
+    <div class="cuerpo">
+      <div class="dtop"><div><h2>${d.titulo}</h2><small>RefriSmart CRM</small></div>
+        <div class="tder"><span class="fpill"><span class="vivo"></span><span class="lbl">Frida responde</span></span><span class="ib"><i class="ti ti-bell"></i><span class="badge">3</span></span>
+          <div class="yo"><span class="av">${d.yo.ini}</span><div><p>${d.yo.nombre}</p><small>${d.yo.rol}</small></div><i class="ti ti-chevron-down"></i></div></div></div>
+      <div class="mtop"><h2><button data-menu="1" aria-label="Abrir menú"><i class="ti ti-menu-2"></i></button>${d.titulo}</h2>
+        <div class="tder"><span class="fpill"><span class="vivo"></span><span class="lbl">Frida</span></span><span class="av" style="width:34px;height:34px;border-radius:10px;font-size:13px">${d.yo.ini}</span></div></div>
+      <main class="cont">${d.h ? hero(d.h) : ''}${d.kpis.length ? kpis(d.kpis) : ''}${cuerpo}</main>
+    </div>
+  </div>
+  <p class="nota-demo">Maqueta con datos de muestra: los clientes y las conversaciones son ficticios. Productos y precios tomados de la tienda RefriSmart.</p>
+  </div></div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab],[data-rol],[data-tema],[data-menu]');
+  if (!b) return;
+  if (b.dataset.tab) { S.tab = b.dataset.tab; S.menu = false; window.scrollTo(0, 0); }
+  if (b.dataset.rol) { S.rol = b.dataset.rol; if (S.rol === 'vendedor' && ['frida', 'equipo', 'num'].includes(S.tab)) S.tab = 'inicio'; }
+  if (b.dataset.tema) S.tema = b.dataset.tema;
+  if (b.dataset.menu) S.menu = b.dataset.menu === '1';
+  render();
+});
+render();
+</script>
+</body>
+</html>
